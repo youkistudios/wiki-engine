@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="420" viewBox="0 0 1400 420" role="img" aria-labelledby="title desc">
+  <title id="title">Wiki Engine — from saved sources to traceable signal</title>
+  <desc id="desc">An editorial research desk showing source cards passing through an amber signal strip into connected evidence.</desc>
+  <rect width="1400" height="420" fill="#171c22"/>
+  <path d="M0 28h1400M0 392h1400" stroke="#69727d" stroke-width="1" opacity=".55"/>
+  <path d="M720 0v420" stroke="#69727d" stroke-width="1" opacity=".22"/>
+  <rect x="62" y="62" width="78" height="10" fill="#d99a2b"/>
+  <text x="158" y="74" fill="#e9e7e0" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" letter-spacing="5">WIKI / ENGINE</text>
+  <text x="62" y="174" fill="#e9e7e0" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="760" letter-spacing="-2">From saved sources</text>
+  <text x="62" y="238" fill="#e9e7e0" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="760" letter-spacing="-2">to <tspan fill="#d99a2b">traceable signal.</tspan></text>
+  <text x="64" y="294" fill="#aeb5bc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17" letter-spacing="2">LOCAL-FIRST RESEARCH INTAKE · CLAUDE CODE · CODEX · OBSIDIAN</text>
+  <g transform="translate(810 72)">
+    <text x="0" y="0" fill="#8e979f" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="2">CAPTURE</text>
+    <rect x="0" y="22" width="190" height="58" fill="none" stroke="#69727d"/>
+    <rect x="0" y="94" width="190" height="58" fill="none" stroke="#69727d"/>
+    <rect x="0" y="166" width="190" height="58" fill="none" stroke="#69727d"/>
+    <path d="M20 43h115M20 56h82M20 115h129M20 128h66M20 187h103M20 200h137" stroke="#8e979f" stroke-width="4"/>
+    <path d="M220 20v206" stroke="#d99a2b" stroke-width="10"/>
+    <text x="248" y="0" fill="#d99a2b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" letter-spacing="2">SIGNAL</text>
+    <rect x="248" y="22" width="270" height="202" fill="#222930" stroke="#d99a2b"/>
+    <circle cx="270" cy="52" r="6" fill="#d99a2b"/><path d="M287 52h190" stroke="#e9e7e0" stroke-width="5"/>
+    <circle cx="270" cy="88" r="6" fill="#d99a2b"/><path d="M287 88h151" stroke="#e9e7e0" stroke-width="5"/>
+    <circle cx="270" cy="124" r="6" fill="#d99a2b"/><path d="M287 124h174" stroke="#e9e7e0" stroke-width="5"/>
+    <path d="M270 164h202M270 181h126" stroke="#69727d" stroke-width="4"/>
+    <rect x="270" y="199" width="86" height="10" fill="#d99a2b" opacity=".7"/>
+    <path d="M275 255C333 233 380 286 434 258S513 249 532 270" fill="none" stroke="#69727d" stroke-width="2"/>
+    <circle cx="275" cy="255" r="9" fill="#171c22" stroke="#d99a2b" stroke-width="3"/>
+    <circle cx="373" cy="270" r="9" fill="#171c22" stroke="#d99a2b" stroke-width="3"/>
+    <circle cx="458" cy="248" r="9" fill="#171c22" stroke="#d99a2b" stroke-width="3"/>
+    <circle cx="532" cy="270" r="9" fill="#171c22" stroke="#d99a2b" stroke-width="3"/>
+    <text x="248" y="306" fill="#8e979f" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="2">CONNECT ONLY WHEN EARNED</text>
+  </g>
+</svg>

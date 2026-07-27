@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Wiki Engine — From saved sources to traceable signal</title>
+  <desc id="desc">Wiki Engine research signal desk brand card.</desc>
+  <rect width="1200" height="630" fill="#171c22"/>
+  <path d="M0 34h1200M0 596h1200" stroke="#69727d" opacity=".6"/>
+  <path d="M687 0v630" stroke="#69727d" opacity=".22"/>
+  <rect x="64" y="64" width="78" height="10" fill="#d99a2b"/>
+  <text x="160" y="77" fill="#e9e7e0" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" letter-spacing="5">WIKI / ENGINE</text>
+  <text x="64" y="245" fill="#e9e7e0" font-family="Arial, Helvetica, sans-serif" font-size="70" font-weight="760" letter-spacing="-3">From saved sources</text>
+  <text x="64" y="325" fill="#e9e7e0" font-family="Arial, Helvetica, sans-serif" font-size="70" font-weight="760" letter-spacing="-3">to <tspan fill="#d99a2b">traceable signal.</tspan></text>
+  <text x="66" y="390" fill="#aeb5bc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17" letter-spacing="2">CAPTURE → SIGNAL → CONNECT</text>
+  <text x="66" y="526" fill="#69727d" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" letter-spacing="2">LOCAL-FIRST · SOURCE-BOUND · REVIEW-READY</text>
+  <g transform="translate(760 105)">
+    <text x="0" y="0" fill="#8e979f" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="2">RESEARCH SIGNAL DESK</text>
+    <rect x="0" y="28" width="344" height="330" fill="#222930" stroke="#69727d"/>
+    <path d="M28 76h130M28 97h89M28 140h165M28 161h110M28 204h120M28 225h180" stroke="#69727d" stroke-width="6"/>
+    <path d="M201 53v248" stroke="#d99a2b" stroke-width="10"/>
+    <circle cx="235" cy="82" r="7" fill="#d99a2b"/><path d="M254 82h58" stroke="#e9e7e0" stroke-width="6"/>
+    <circle cx="235" cy="127" r="7" fill="#d99a2b"/><path d="M254 127h72" stroke="#e9e7e0" stroke-width="6"/>
+    <circle cx="235" cy="172" r="7" fill="#d99a2b"/><path d="M254 172h49" stroke="#e9e7e0" stroke-width="6"/>
+    <path d="M235 225h82M235 247h57" stroke="#69727d" stroke-width="5"/>
+    <rect x="235" y="281" width="72" height="11" fill="#d99a2b" opacity=".8"/>
+    <path d="M18 397h306" stroke="#69727d"/>
+    <text x="0" y="430" fill="#d99a2b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" letter-spacing="2">SAVE A SOURCE. KNOW WHY IT MATTERS.</text>
+  </g>
+</svg>

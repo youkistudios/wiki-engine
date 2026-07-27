@@ -23,6 +23,17 @@ wiki-engine --vault /tmp/wiki-engine-witness review
 
 The disposable installed CLI reported schema `1.0`, zero problems, recovery not required, and a read-only empty Review queue.
 
+### Public CI witness
+
+GitHub Actions run [`30239758799`](https://github.com/youkistudios/wiki-engine/actions/runs/30239758799) completed with all six matrix jobs passing:
+
+```text
+ubuntu-latest × Python 3.10, 3.12, 3.14
+macos-latest  × Python 3.10, 3.12, 3.14
+```
+
+This witnesses the repository test and validation commands on those hosted runners. It does not establish external-user, accessibility, semantic-quality, or production-scale evidence.
+
 ## Covered behaviors
 
 - idempotent initialization;
