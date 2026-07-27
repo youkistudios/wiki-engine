@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "youki-wiki-engine"
+version = "0.1.0a1"
+description = "A local-first source-to-signal-to-wiki engine with exact provenance"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "YOUKI"}]
+keywords = ["obsidian", "wiki", "knowledge", "llm", "youtube"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Text Processing :: Markup :: Markdown"
+]
+
+[project.scripts]
+wiki-engine = "wiki_engine.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

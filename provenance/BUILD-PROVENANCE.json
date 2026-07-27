@@ -1,0 +1,22 @@
+{
+  "schema_version": "wiki-engine-provenance-v1",
+  "created_at": "2026-07-27T01:05:00Z",
+  "authorship_statement": "Repository-author declaration: Wiki Engine code and templates were authored for this repository from requirements and documented patterns. No donor source file was intentionally copied. This statement is not an independent forensic proof of originality.",
+  "method": "Clean-room-style product synthesis from documentation, repository-declared behavior, and separately owned local system lessons; implementation was written in a new empty repository.",
+  "observed_repositories": [
+    {"repository": "AgriciDaniel/claude-obsidian", "commit": "cb93ff6d82f9c35a08bf6010e7fac36dfddc827b", "use": "behavioral reference"},
+    {"repository": "green-dalii/obsidian-llm-wiki", "commit": "7e22848e3490cbc39c49051b24cea8df487f48df", "use": "behavioral reference"},
+    {"repository": "johnfkoo951/cmds-llm-wiki", "commit": "48b67efa8dfa2804e829ddb7951d3a89592d26de", "use": "behavioral reference; no license relied on"},
+    {"repository": "ScrapingArt/Karpathy-LLM-Wiki-Stack", "commit": "6c1345ec7953f19d1257e30e9891b5f00c06b9cc", "use": "documentation reference"},
+    {"repository": "kytmanov/obsidian-llm-wiki-local", "commit": "ad2e425f20f348154dde19d7c895b9bba69b7ad5", "use": "behavioral reference"},
+    {"repository": "songzhuozhu/obsidian-llm-wiki", "commit": "f9ddf3c11533d1aaaa7fb3577f37481ad79560d6", "use": "behavioral reference"},
+    {"repository": "liyading1818/obsidian-llm-wiki", "commit": "7ae0218fdb695c8e9ff5abdd0f956470cb6fee69", "use": "behavioral reference; no license relied on"},
+    {"repository": "kepano/clipper-templates", "commit": "b8c7df190d6daada5d07a95b072853e64f020cb3", "use": "official-format interoperability reference"}
+  ],
+  "conceptual_sources": [
+    {"source": "Andrej Karpathy, The LLM Wiki gist", "revision": "ac46de1ad27f92b28ac95459c782c07f6b8c964a", "use": "attributed conceptual pattern only"},
+    {"source": "Obsidian Web Clipper documentation", "use": "public interoperability documentation"},
+    {"source": "Session Save System", "use": "same-owner architecture lessons"},
+    {"source": "Vault Y Content Engine", "use": "same-owner product lessons"}
+  ]
+}

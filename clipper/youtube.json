@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Wiki Engine — YouTube",
+  "behavior": "create",
+  "noteNameFormat": "{{date|date:\"YYYY-MM-DD\"}} — {{schema:name|safe_name}}",
+  "path": "Inbox/Web",
+  "noteContentFormat": "# {{schema:name}}\n\n> Transcript is not captured by this template. Run the transcript-first Video Signal workflow.\n\n## Description\n\n{{description}}\n\n## Captured page content\n\n{{content}}\n",
+  "properties": [
+    {"name": "capture_type", "value": "youtube", "type": "text"},
+    {"name": "source_url", "value": "{{url}}", "type": "text"},
+    {"name": "source_title", "value": "{{schema:name}}", "type": "text"},
+    {"name": "channel", "value": "{{schema:author}}", "type": "text"},
+    {"name": "published", "value": "{{schema:uploadDate|date:\"YYYY-MM-DD\"}}", "type": "date"},
+    {"name": "thumbnail", "value": "{{schema:thumbnailUrl|slice:0}}", "type": "text"},
+    {"name": "captured_at", "value": "{{time}}", "type": "text"},
+    {"name": "status", "value": "unreviewed", "type": "text"}
+  ],
+  "triggers": [
+    "https://www.youtube.com/watch?v=",
+    "https://m.youtube.com/watch?v=",
+    "https://www.youtube.com/shorts/",
+    "https://youtube.com/shorts/",
+    "https://youtu.be/"
+  ]
+}
