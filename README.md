@@ -118,6 +118,10 @@ See [Safety Model](docs/SAFETY-MODEL.md) and [Architecture](docs/ARCHITECTURE.md
 
 `0.1.0-alpha.1` is repository-authored implementation work prepared as a public alpha; the authorship statement and observed donor revisions are recorded in `provenance/BUILD-PROVENANCE.json` and are not presented as independent forensic proof. Offline tests cover initialization, deduplication, strict lineage, video manifests, control-plane/path tampering, source tamper detection, transaction recovery, bounded routing, Inbox acknowledgement, and read-only Review. Runtime behavior with every Obsidian/browser/client combination is not yet proven. A same-user attacker who can coherently replace payloads and all control metadata is outside the alpha threat model.
 
+## Research report
+
+Read **[From Compounding Wiki to Traceable Signal](docs/essays/from-llm-wiki-to-traceable-signal.html)**, the master illustrated report on Andrej Karpathy’s original LLM Wiki insight, Wiki Engine’s evidence-aware extension, its honest maturity limits, and the next bridge into a second brain.
+
 ## Prior art
 
 Wiki Engine was informed by Andrej Karpathy’s LLM Wiki idea, Obsidian Web Clipper documentation, and several public implementations. The repository contains an author declaration that no donor code was intentionally copied; this is not an independent forensic finding. See [Prior Art and Provenance](docs/PRIOR-ART.md).

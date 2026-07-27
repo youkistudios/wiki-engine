@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="A research report on Andrej Karpathy's influential LLM Wiki formulation, how Wiki Engine extends it with traceable Signal, and the path into a second brain.">
+  <meta name="author" content="Youki Studios">
+  <meta property="og:title" content="From Compounding Wiki to Traceable Signal">
+  <meta property="og:description" content="Karpathy’s influential LLM Wiki formulation, Wiki Engine’s evidence-aware extension, and the next bridge into a second brain.">
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2026-07-27T00:00:00Z">
+  <title>From Compounding Wiki to Traceable Signal — Wiki Engine</title>
+  <style>
+    :root {
+      --ink: #171c22;
+      --paper: #e9e7e0;
+      --paper-raised: #f5f3ec;
+      --amber: #d99a2b;
+      --amber-deep: #8d5d0b;
+      --steel: #69727d;
+      --rule: #b9b7b0;
+      --white: #fffefa;
+      --max: 1180px;
+      --measure: 72ch;
+      --radius: 3px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(90deg, transparent 0 49.85%, rgba(23, 28, 34, .025) 49.85% 50.15%, transparent 50.15%),
+        var(--paper);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 17px;
+      line-height: 1.68;
+      text-rendering: optimizeLegibility;
+    }
+
+    a { color: inherit; text-decoration-color: var(--amber); text-decoration-thickness: 2px; text-underline-offset: .18em; }
+    a:hover { color: var(--amber-deep); }
+    a:focus-visible, summary:focus-visible { outline: 3px solid var(--amber); outline-offset: 4px; }
+    img, svg { max-width: 100%; }
+
+    .skip {
+      position: fixed;
+      left: 1rem;
+      top: -5rem;
+      z-index: 100;
+      padding: .7rem 1rem;
+      background: var(--ink);
+      color: var(--white);
+    }
+    .skip:focus { top: 1rem; }
+
+    .shell { width: min(calc(100% - 2rem), var(--max)); margin-inline: auto; }
+    .utility {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      min-height: 62px;
+      border-bottom: 1px solid var(--rule);
+      font: 700 .76rem/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .wordmark { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; }
+    .wordmark::before { content: ""; width: 26px; height: 7px; background: var(--amber); }
+    .utility nav { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: flex-end; }
+
+    .hero {
+      min-height: 78vh;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(320px, .92fr);
+      gap: clamp(2.5rem, 7vw, 7rem);
+      align-items: center;
+      padding: clamp(4rem, 9vw, 8rem) 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .eyebrow, .kicker {
+      margin: 0 0 1.2rem;
+      color: var(--steel);
+      font: 700 .76rem/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3 { line-height: 1.04; letter-spacing: -.035em; }
+    h1 { max-width: 12ch; margin: 0; font-size: clamp(3.15rem, 8vw, 7.6rem); font-weight: 760; }
+    h2 { margin: 0 0 1.5rem; font-size: clamp(2.25rem, 5.5vw, 4.8rem); font-weight: 740; }
+    h3 { margin: 2.8rem 0 1rem; font-size: clamp(1.35rem, 2vw, 1.8rem); }
+    .dek { max-width: 58ch; margin: 2rem 0 0; font-size: clamp(1.12rem, 2vw, 1.42rem); line-height: 1.52; }
+    .byline { margin-top: 2.3rem; color: var(--steel); font: .85rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+    .signal-desk { border-top: 7px solid var(--amber); background: var(--ink); color: var(--white); padding: 1.5rem; box-shadow: 16px 16px 0 rgba(23, 28, 34, .08); }
+    .desk-head { display: flex; justify-content: space-between; gap: 1rem; color: #adb4bc; font: .7rem/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-transform: uppercase; letter-spacing: .09em; }
+    .desk-flow { display: grid; grid-template-columns: 1fr 8px 1fr; gap: 1rem; margin-top: 2.2rem; }
+    .desk-column { min-width: 0; }
+    .desk-rule { background: var(--amber); }
+    .desk-label { color: #adb4bc; font: 700 .68rem/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-transform: uppercase; letter-spacing: .1em; }
+    .desk-item { margin: .75rem 0; padding: .65rem .7rem; border: 1px solid #3b424a; font-size: .82rem; line-height: 1.4; }
+    .desk-item.signal { border-color: var(--amber); background: rgba(217, 154, 43, .1); }
+    .desk-item small { display: block; margin-top: .3rem; color: #adb4bc; font: .68rem/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .desk-foot { margin-top: 1.6rem; padding-top: 1rem; border-top: 1px solid #3b424a; color: #cfd3d7; font-size: .78rem; }
+
+    .report-grid { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); padding: 5rem 0 7rem; }
+    .toc { position: sticky; top: 1.5rem; align-self: start; padding-top: .2rem; }
+    .toc strong { display: block; margin-bottom: 1rem; font: 700 .72rem/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .1em; text-transform: uppercase; }
+    .toc ol { margin: 0; padding: 0; list-style: none; counter-reset: toc; }
+    .toc li { counter-increment: toc; border-top: 1px solid var(--rule); }
+    .toc li:last-child { border-bottom: 1px solid var(--rule); }
+    .toc a { display: grid; grid-template-columns: 2rem 1fr; padding: .72rem 0; text-decoration: none; font-size: .82rem; line-height: 1.35; }
+    .toc a::before { content: counter(toc, decimal-leading-zero); color: var(--steel); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+    article { min-width: 0; }
+    .section { max-width: 860px; padding: 0 0 6.5rem; scroll-margin-top: 2rem; }
+    .section + .section { padding-top: 1rem; border-top: 1px solid var(--rule); }
+    .section > p, .section > ul, .section > ol, .section > .thesis { max-width: var(--measure); }
+    .lead { max-width: 59ch !important; font-size: clamp(1.25rem, 2.4vw, 1.7rem); line-height: 1.45; }
+    .dropcap::first-letter { float: left; margin: .08em .12em 0 0; color: var(--amber-deep); font-size: 4.8rem; font-weight: 780; line-height: .75; }
+
+    .thesis { max-width: var(--measure); margin: 2.5rem 0; padding: 1.4rem 1.6rem; border-left: 7px solid var(--amber); background: rgba(255, 254, 250, .46); font-size: 1.18rem; }
+    .thesis p { margin: 0; }
+    .verdict { padding: 2rem; background: var(--ink); color: var(--white); }
+    .verdict strong { color: var(--amber); }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      margin: 2.6rem 0;
+      border: 1px solid var(--rule);
+      background: var(--paper-raised);
+    }
+    .flow div { position: relative; padding: 1rem .9rem; border-right: 1px solid var(--rule); }
+    .flow div:last-child { border-right: 0; }
+    .flow b { display: block; font: 700 .73rem/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-transform: uppercase; }
+    .flow small { display: block; margin-top: .35rem; color: var(--steel); line-height: 1.35; }
+    .flow .active { box-shadow: inset 0 -7px var(--amber); }
+
+    .comparison-wrap { overflow-x: auto; margin: 2.5rem 0; border: 1px solid var(--rule); }
+    table { width: 100%; min-width: 720px; border-collapse: collapse; background: rgba(255, 254, 250, .45); font-size: .88rem; }
+    caption { padding: .8rem 1rem; background: var(--paper-raised); color: var(--steel); text-align: left; font: .72rem/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    th, td { padding: .9rem 1rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+    thead th { background: var(--ink); color: var(--white); font: 700 .72rem/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .06em; text-transform: uppercase; }
+    tbody th { width: 26%; background: transparent; color: var(--ink); font: 700 .88rem/1.5 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    tr:last-child td, tr:last-child th { border-bottom: 0; }
+
+    .angles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin: 2.4rem 0; background: var(--rule); border: 1px solid var(--rule); }
+    .angle { background: var(--paper-raised); padding: 1.4rem; }
+    .angle h3 { margin: 0 0 .65rem; font-size: 1.18rem; letter-spacing: -.02em; }
+    .angle p { margin: 0; color: #434b54; font-size: .9rem; }
+    .angle .number { display: block; margin-bottom: 1rem; color: var(--amber-deep); font: 700 .72rem/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+    .status-note { margin: 2.5rem 0; padding: 1.4rem; border: 1px solid var(--amber-deep); background: #f0e3c7; }
+    .state { display: inline-block; margin: 0 .35rem .2rem 0; padding: .18rem .38rem; border: 1px solid currentColor; color: var(--amber-deep); font: 700 .62rem/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .04em; text-transform: uppercase; }
+    .status-note strong { display: block; margin-bottom: .35rem; font: 700 .76rem/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .06em; text-transform: uppercase; }
+
+    .bridge { display: grid; grid-template-columns: .9fr 1.1fr; gap: 1px; margin: 2.5rem 0; background: var(--rule); border: 1px solid var(--rule); }
+    .bridge > div { padding: 1.7rem; background: var(--paper-raised); }
+    .bridge h3 { margin-top: 0; }
+    .bridge ul { padding-left: 1.1rem; }
+    .bridge .handoff { background: var(--ink); color: var(--white); }
+    .handoff code { display: block; margin: 1rem 0; padding: 1rem; white-space: normal; background: #242a31; color: #f4d495; font: .78rem/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+    .sources { font-size: .88rem; }
+    .sources li { margin-bottom: .75rem; }
+    .source-type { display: inline-block; min-width: 5.5rem; color: var(--steel); font: 700 .7rem/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-transform: uppercase; }
+
+    .closing { margin-top: 3rem; padding: clamp(2rem, 5vw, 4rem); background: var(--amber); color: var(--ink); }
+    .closing p { max-width: 54ch; font-size: 1.18rem; }
+    .closing a { font-weight: 800; text-decoration-color: var(--ink); }
+
+    footer { padding: 2.2rem 0 4rem; border-top: 1px solid var(--rule); color: var(--steel); font: .76rem/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    footer .shell { display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+
+    @media (max-width: 880px) {
+      .hero { min-height: auto; grid-template-columns: 1fr; }
+      .signal-desk { max-width: 620px; }
+      .report-grid { grid-template-columns: 1fr; }
+      .toc { position: static; }
+      .toc ol { columns: 2; column-gap: 2rem; }
+      .toc li { break-inside: avoid; }
+      .bridge { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 620px) {
+      body { font-size: 16px; }
+      .utility { align-items: flex-start; padding: 1rem 0; }
+      .utility nav { display: none; }
+      .hero { padding: 3.5rem 0 4.5rem; }
+      .hero > *, .signal-desk { min-width: 0; width: 100%; }
+      h1 { max-width: 100%; font-size: clamp(2.5rem, 13vw, 4rem); overflow-wrap: break-word; }
+      .eyebrow, .dek, .byline { overflow-wrap: anywhere; }
+      .desk-flow { grid-template-columns: 1fr; }
+      .desk-rule { width: 100%; height: 7px; }
+      .toc ol { columns: 1; }
+      .angles { grid-template-columns: 1fr; }
+      .flow { grid-template-columns: 1fr; }
+      .flow div { border-right: 0; border-bottom: 1px solid var(--rule); }
+      .flow div:last-child { border-bottom: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    @media print {
+      :root { --paper: #fff; --paper-raised: #fff; }
+      body { background: #fff; font-size: 11pt; }
+      .utility nav, .toc, .skip { display: none; }
+      .hero { min-height: 0; padding: 2rem 0; grid-template-columns: 1fr 1fr; }
+      .report-grid { display: block; padding-top: 2rem; }
+      .section { max-width: none; page-break-inside: auto; }
+      .comparison-wrap { overflow: visible; }
+      table { min-width: 0; table-layout: fixed; font-size: 8.5pt; }
+      th, td { overflow-wrap: anywhere; }
+      a { text-decoration: none; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8pt; overflow-wrap: anywhere; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#report">Skip to the report</a>
+
+  <header class="shell utility">
+    <a class="wordmark" href="../../README.md" aria-label="Wiki Engine repository">Wiki Engine</a>
+    <nav aria-label="Report links">
+      <a href="#comparison">Comparison</a>
+      <a href="#difference">Difference</a>
+      <a href="#second-brain">Second brain</a>
+      <a href="#sources">Sources</a>
+    </nav>
+  </header>
+
+  <main id="report">
+    <div class="shell hero">
+      <div>
+        <p class="eyebrow">Research report 01 · Intellectual lineage</p>
+        <h1>From compounding wiki to traceable signal.</h1>
+        <p class="dek">A master report on Andrej Karpathy’s LLM Wiki insight, the systems it inspired, and Wiki Engine’s attempt to make source-to-knowledge work inspectable, reversible, and honest.</p>
+        <p class="byline">Youki Studios · 27 July 2026<br>Public alpha analysis · evidence and limits included</p>
+      </div>
+
+      <aside class="signal-desk" aria-label="Source to Signal illustration">
+        <div class="desk-head"><span>Research signal desk</span><span>WE / R01</span></div>
+        <div class="desk-flow">
+          <div class="desk-column">
+            <span class="desk-label">Incoming material</span>
+            <div class="desk-item">Karpathy’s idea file<small>immutable source · observed</small></div>
+            <div class="desk-item">Community implementations<small>repositories · product claims</small></div>
+            <div class="desk-item">Wiki Engine alpha<small>code · tests · limits</small></div>
+          </div>
+          <div class="desk-rule" aria-hidden="true"></div>
+          <div class="desk-column">
+            <span class="desk-label">Selected signal</span>
+            <div class="desk-item signal">Knowledge can compound.<small>influential formulation</small></div>
+            <div class="desk-item signal">Signal returns attention.<small>product extension</small></div>
+            <div class="desk-item signal">Lineage makes review possible.<small>governance extension</small></div>
+          </div>
+        </div>
+        <div class="desk-foot">The source is preserved. The interpretation is labelled. The synthesis remains provisional.</div>
+      </aside>
+    </div>
+
+    <div class="shell report-grid">
+      <aside class="toc" aria-label="Table of contents">
+        <strong>Field index</strong>
+        <ol>
+          <li><a href="#verdict">Executive verdict</a></li>
+          <li><a href="#original">The original insight</a></li>
+          <li><a href="#expansion">What changed</a></li>
+          <li><a href="#comparison">Side by side</a></li>
+          <li><a href="#signal">Why Signal matters</a></li>
+          <li><a href="#difference">Separation from the crowd</a></li>
+          <li><a href="#angles">All-angle assessment</a></li>
+          <li><a href="#limits">What is not proven</a></li>
+          <li><a href="#significance">Significance</a></li>
+          <li><a href="#second-brain">Second-brain bridge</a></li>
+          <li><a href="#position">Position and moat</a></li>
+          <li><a href="#sources">Sources and method</a></li>
+        </ol>
+      </aside>
+
+      <article>
+        <section class="section" id="verdict">
+          <p class="kicker">01 / Executive verdict</p>
+          <h2>Karpathy’s formulation. Our evidence-aware extension.</h2>
+          <p class="lead dropcap">Andrej Karpathy gave the LLM Wiki pattern a timely and influential formulation: instead of retrieving raw chunks and rebuilding understanding for every question, let an LLM incrementally compile immutable sources into a persistent, interlinked Wiki.</p>
+          <div class="status-note"><strong>Evidence scope</strong>This report compares Wiki Engine <code>0.1.0-alpha.1</code> at commit <code>b124b10</code>. Implemented claims refer to repository-authored offline tests and the <a href="../evidence/2026-07-27-alpha1-kernel.md">Alpha.1 evidence record</a>; they are not independent field validation. The six-contract architecture is a target under repair, not a current stable claim.</div>
+          <p>Persistent personal knowledge, associative trails, source preservation, provenance, and human review all predate this formulation. Karpathy himself relates the pattern to Vannevar Bush’s Memex. Wiki Engine claims neither the broader paradigm nor “evidence discipline” as an invention. Its contribution is a particular implementation question:</p>
+          <div class="thesis"><p>How can knowledge compound without generated structure outrunning the evidence beneath it?</p></div>
+          <p>The target answer is an evidence-aware pipeline with distinct authority layers: exact Source, source-bound Evidence, one-source Signal, cross-source Wiki, human Review, and operational Receipt.</p>
+          <div class="verdict"><strong>Short judgment:</strong> Karpathy’s formulation is the more influential conceptual contribution. Wiki Engine is an attributed, still-unproven attempt to operationalize it for people who care about attention, source custody, corrections, and accountable research.</div>
+        </section>
+
+        <section class="section" id="original">
+          <p class="kicker">02 / The original insight</p>
+          <h2>Knowledge should be compiled once—and kept current.</h2>
+          <p>Karpathy’s April 2026 LLM Wiki document is deliberately an <em>idea file</em>, designed to be pasted into an agent and instantiated with the user. Its architecture has three layers:</p>
+          <div class="angles">
+            <div class="angle"><span class="number">L1</span><h3>Raw sources</h3><p>Human-curated, immutable documents. The LLM reads them but does not rewrite them.</p></div>
+            <div class="angle"><span class="number">L2</span><h3>The Wiki</h3><p>Persistent Markdown summaries, entities, concepts, comparisons, and syntheses maintained by the LLM.</p></div>
+            <div class="angle"><span class="number">L3</span><h3>The schema</h3><p>A <code>CLAUDE.md</code>, <code>AGENTS.md</code>, or equivalent that teaches the agent how to operate.</p></div>
+            <div class="angle"><span class="number">OPS</span><h3>Ingest · Query · Lint</h3><p>Compile a source, ask the Wiki, and periodically find contradictions, gaps, and broken structure.</p></div>
+          </div>
+          <p>The paradigm moves knowledge work from:</p>
+          <div class="thesis"><p><strong>retrieve → answer → forget</strong><br>to<br><strong>read → compile → preserve → improve</strong></p></div>
+          <p>That insight is significant because it transforms the output of AI research from an ephemeral answer into a durable artifact. Cross-references can already exist. Contradictions can already be marked. Valuable answers can be filed back into the Wiki. The system compounds.</p>
+          <p>Karpathy’s <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f">idea file</a> offers the clearest expression of the pattern: <strong>Obsidian is the IDE; the LLM is the programmer; the Wiki is the codebase.</strong> It is attributed here as conceptual prior art; the observed gist does not provide a verified software license.</p>
+        </section>
+
+        <section class="section" id="expansion">
+          <p class="kicker">03 / What Wiki Engine changes</p>
+          <h2>A compiler needs an intermediate representation.</h2>
+          <p>Many implementations observed for this report move from a raw source into source summaries, entities, concepts, and graph links. Alpha.1 already inserts a one-source Signal reading layer; the target architecture further separates Source, Evidence, Signal, Wiki, Review, and Receipt.</p>
+          <div class="flow" aria-label="Wiki Engine lifecycle">
+            <div><span class="state">Alpha.1</span><b>Capture</b><small>untrusted inbox</small></div>
+            <div><span class="state">Alpha.1</span><b>Source</b><small>exact admitted bytes</small></div>
+            <div><span class="state">Target</span><b>Evidence</b><small>canonical transformed material</small></div>
+            <div class="active"><span class="state">Alpha.1</span><b>Signal</b><small>one-source interpretation</small></div>
+            <div><span class="state">Alpha.1</span><b>Wiki</b><small>provisional synthesis</small></div>
+          </div>
+          <p>In the target contract, Review and Receipt sit across that flow. Review records what a person accepted or rejected against an exact projection. Receipt records what the system did. Alpha.1 has read-only Review and operation receipts, but not the completed schema-2 contract claimed as stable.</p>
+          <h3>The authority split</h3>
+          <ul>
+            <li><strong>The kernel owns</strong> bytes, identity, bounds, paths, lineage, state, and receipts.</li>
+            <li><strong>A human or model owns</strong> fallible interpretation and editorial judgment.</li>
+            <li><strong>Review owns</strong> local acceptance, not universal truth.</li>
+            <li><strong>The site owns</strong> explanation only; it cannot upgrade a claim beyond retained evidence.</li>
+          </ul>
+          <p>This makes Wiki Engine less like an automatic note generator and more like a local research compiler: deterministic admission and publication around explicitly fallible semantic work.</p>
+        </section>
+
+        <section class="section" id="comparison">
+          <p class="kicker">04 / Side-by-side comparison</p>
+          <h2>Same lineage. Different operating contract.</h2>
+          <div class="comparison-wrap" role="region" aria-label="Karpathy and Wiki Engine comparison" tabindex="0">
+            <table>
+              <caption>Conceptual pattern compared with Alpha.1 behavior and explicitly labelled target architecture.</caption>
+              <thead><tr><th scope="col">Dimension</th><th scope="col">Karpathy’s formulation</th><th scope="col">Wiki Engine</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Primary contribution</th><td>An influential, portable formulation of persistent LLM-maintained knowledge compilation.</td><td><span class="state">Alpha.1 + target</span>A kernel-backed implementation and evidence-aware extension.</td></tr>
+                <tr><th scope="row">Core flow</th><td>Raw Source → Wiki.</td><td><span class="state">Mixed</span>Alpha.1 has Capture → Source → Signal → Wiki; canonical Evidence is a target.</td></tr>
+                <tr><th scope="row">Daily user job</th><td>Build and query a compounding Wiki.</td><td><span class="state">Product thesis</span>Recover useful Signal from accumulated captures before synthesis.</td></tr>
+                <tr><th scope="row">Source identity</th><td>Immutable by instruction and repository convention.</td><td><span class="state">Alpha.1</span>Content-addressed admission and digest verification.</td></tr>
+                <tr><th scope="row">Evidence model</th><td>Raw-file references and citations.</td><td><span class="state">Target</span>Dedicated source-bound Evidence contract.</td></tr>
+                <tr><th scope="row">Reading layer</th><td>Source summary and updated Wiki pages.</td><td><span class="state">Alpha.1</span>Signal publication; richer typed items remain a target.</td></tr>
+                <tr><th scope="row">Corrections</th><td>Revise the evolving page; Git and logs may preserve history.</td><td><span class="state">Target</span>Explicit successor and review architecture under development.</td></tr>
+                <tr><th scope="row">Video</th><td>Transcript and optional image inspection.</td><td><span class="state">Alpha.1</span>Transcript-first route planning; broader acquisition and frame Evidence remain under development.</td></tr>
+                <tr><th scope="row">Model authority</th><td>The LLM owns and maintains the Wiki layer.</td><td><span class="state">Alpha.1</span>The model drafts semantics; the kernel checks source-bound publication fields.</td></tr>
+                <tr><th scope="row">Operational history</th><td>Human-readable append-only <code>log.md</code>.</td><td><span class="state">Alpha.1</span>Machine-readable operation receipts; chained schema-2 receipts remain a target.</td></tr>
+                <tr><th scope="row">Intended strength</th><td>Simplicity, flexibility, and conceptual clarity.</td><td><span class="state">Thesis</span>Provenance, reviewability, and bounded operation.</td></tr>
+                <tr><th scope="row">Cost</th><td>Implementation details remain user-defined.</td><td><span class="state">Observed</span>More code, more contracts, and more cognitive overhead.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Wiki Engine is not a replacement for the original. It is one opinionated branch of the lineage: narrower, heavier, and intended for users who value traceability more than effortless automatic graph growth.</p>
+        </section>
+
+        <section class="section" id="signal">
+          <p class="kicker">05 / The product wedge</p>
+          <h2>Signal returns attention before the graph takes it.</h2>
+          <p>A folder of saved sources preserves information but not attention. A fully automatic Wiki can create the opposite problem: dozens of synthetic pages whose maintenance and verification cost more than reading the source.</p>
+          <p>Signal is designed to answer the practical question:</p>
+          <div class="thesis"><p>I saved ten videos, several articles, and two repositories. What was actually worth my attention?</p></div>
+          <p>A strong Signal report should expose:</p>
+          <div class="angles">
+            <div class="angle"><span class="number">01</span><h3>Bottom line</h3><p>What the source says without forcing the reader through the entire capture.</p></div>
+            <div class="angle"><span class="number">02</span><h3>Useful insight</h3><p>What is novel, actionable, contradictory, or worth remembering.</p></div>
+            <div class="angle"><span class="number">03</span><h3>Evidence</h3><p>The source identity, quotation, timestamp, transcript, or frame supporting the interpretation.</p></div>
+            <div class="angle"><span class="number">04</span><h3>Disposition</h3><p>Read, act, inspect separately, connect later, or decline to promote.</p></div>
+            <div class="angle"><span class="number">05</span><h3>Inspection state</h3><p>A linked repository is <em>uninspected</em> until another operation actually opens and admits it.</p></div>
+            <div class="angle"><span class="number">06</span><h3>Uncertainty</h3><p>What depends on transcript quality, visual context, missing evidence, or model inference.</p></div>
+          </div>
+          <p>One source should normally produce zero or one Signal. Wiki pages should earn cross-source life. That principle restrains generated page inflation and keeps the daily reading surface legible.</p>
+        </section>
+
+        <section class="section" id="difference">
+          <p class="kicker">06 / Separation from the crowd</p>
+          <h2>Not broader capture. An intended distinction in custody.</h2>
+          <p>The Karpathy ecosystem is already active. Current public repositories package the formulation as agent skills, Obsidian templates, graph interfaces, multi-platform installers, extractors, and local workbenches. Adjacent hosted products compete for capture, summary, connection, chat, and learning jobs. The matrix below records public declarations and documentation observed for this report; competitor runtime behavior was not independently tested.</p>
+          <div class="comparison-wrap" role="region" aria-label="Market surface comparison" tabindex="0">
+            <table>
+              <caption>Point-in-time public positioning, observed 27 July 2026. “Declared” means the project’s own README or product page makes the claim.</caption>
+              <thead><tr><th scope="col">Surface</th><th scope="col">Evidence status</th><th scope="col">Public emphasis observed</th><th scope="col">Relation to Wiki Engine</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Astro-Han / karpathy-llm-wiki</th><td><span class="state">Declared</span>README at <code>eafcc77</code></td><td>Installable multi-agent skill; Ingest, Query, Lint; production-use figures declared by its maintainer.</td><td>Prioritizes a compact, tool-agnostic workflow and explicitly rejects several heavier controls.</td></tr>
+                <tr><th scope="row">sdyckjq-lab / llm-wiki-skill</th><td><span class="state">Declared</span>README at <code>efa2294</code></td><td>Multi-platform skill, SHA-256 deduplication, confidence labels, graph experience, and local workbench.</td><td>Demonstrates that graph, local operation, provenance-like controls, and rich UX can coexist.</td></tr>
+                <tr><th scope="row">ndjordjevic / pin-llm-wiki</th><td><span class="state">Declared</span>README at <code>e76e401</code></td><td>Web, GitHub, and YouTube ingestion; immutable raw captures; citations; soft deletion; review in Git.</td><td>Overlaps strongly on local source-backed workflows, but uses a skill-first rather than kernel-contract emphasis.</td></tr>
+                <tr><th scope="row">Recall</th><td><span class="state">Declared</span>Public product page</td><td>One-click capture, summaries, automatic links, knowledge graph, chat, quizzes, web, browser, and mobile surfaces.</td><td>Sets a much higher convenience and distribution benchmark; Wiki Engine’s proposed counter-position is local custody and explicit review.</td></tr>
+                <tr><th scope="row">Obsidian Web Clipper</th><td><span class="state">Observed</span>Official documentation</td><td>Durable offline capture, templates, metadata extraction, highlighting, and file ownership.</td><td>A donor capture surface. Wiki Engine should transform admitted captures rather than duplicate browser capture.</td></tr>
+                <tr><th scope="row">Wiki Engine Alpha.1</th><td><span class="state">Repo test</span>19 offline tests at <code>b124b10</code></td><td>Content-addressed Source, source-bound Signal/Wiki publication, read-only Review, bounded routing, and transaction recovery.</td><td>Demonstrated locally by repository-authored tests; no external-user or semantic-quality proof.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Wiki Engine should not claim superiority across these categories. Its proposed separation is the combination:</p>
+          <div class="thesis"><p>Local user-owned records + exact source/evidence identity + a structured Signal layer + explicit uncertainty + bounded visual escalation + deliberate human Review + no automatic promotion to truth.</p></div>
+          <h3>Relative to template-first LLM Wikis</h3>
+          <p>Skill and template projects commonly optimize for setup simplicity, adaptation, and prompt-level portability. Wiki Engine accepts more machinery in pursuit of deterministic identity, correction history, migration discipline, and publication constraints. Whether that trade is better has not yet been tested with users.</p>
+          <h3>Relative to graph-heavy systems</h3>
+          <p>Graphs can encode typed provenance, evidence, review state, and much more than connection alone. Wiki Engine’s intended distinction is not “graph versus evidence”; it is that evidence custody and Signal review are the primary workflow, while visualization is a downstream projection.</p>
+          <h3>Relative to hosted knowledge products</h3>
+          <p>Recall’s public page declares distribution and convenience surfaces Wiki Engine does not offer. Wiki Engine’s proposed counter-position is custody: local files, replaceable model producers, no hosted account, no core telemetry, and explicit boundaries around external transfer.</p>
+          <h3>Relative to capture tools</h3>
+          <p>Obsidian Web Clipper’s official documentation demonstrates a mature durable-file capture surface. Wiki Engine should accept that donation rather than recreate it. Clipper preserves the page; Wiki Engine’s proposed job is deciding what becomes Signal and what eventually deserves cross-source Wiki life.</p>
+        </section>
+
+        <section class="section" id="angles">
+          <p class="kicker">07 / All-angle assessment</p>
+          <h2>Where the architecture is strongest—and where complexity accumulates.</h2>
+          <div class="angles">
+            <div class="angle"><span class="number">PRODUCT</span><h3>Attention, not accumulation</h3><p>The primary outcome is not pages generated. It is attention returned without provenance lost.</p></div>
+            <div class="angle"><span class="number">EPISTEMICS</span><h3>Structure is not truth</h3><p>A valid record proves identity and lineage. It does not prove that model-written prose is correct.</p></div>
+            <div class="angle"><span class="number">SECURITY</span><h3>Persisted input is data</h3><p>A captured instruction cannot authorize commands, browsing, credentials, publication, or an authority change.</p></div>
+            <div class="angle"><span class="number">PRIVACY</span><h3>Local-first kernel</h3><p>The deterministic core performs no network calls. Provider transfer belongs to separately disclosed adapters.</p></div>
+            <div class="angle"><span class="number">VIDEO</span><h3>Inspect only what meaning requires</h3><p>Transcript first; exact cue frames for demonstrative language; broader visual review for visual-dominant material.</p></div>
+            <div class="angle"><span class="number">OPERATIONS</span><h3>Fail closed</h3><p>Bounded reads, collision refusal, no-follow paths, recoverable writes, and explicit migration are intended trust properties.</p></div>
+            <div class="angle"><span class="number">PORTABILITY</span><h3>Files outlive the tool</h3><p>Markdown and JSON remain readable without a hosted account or proprietary knowledge store.</p></div>
+            <div class="angle"><span class="number">LEGAL</span><h3>Rights are part of source safety</h3><p>Generalized downloading, authenticated content, and public demo media require explicit rights decisions.</p></div>
+            <div class="angle"><span class="number">UX</span><h3>Rigor creates friction</h3><p>Contracts, consent, review, and explicit states are harder to explain than “save anything and let AI organize it.”</p></div>
+            <div class="angle"><span class="number">BUSINESS</span><h3>A narrow technical audience</h3><p>The natural first user is a research-heavy Claude or Codex user, not the broad consumer note-taking market.</p></div>
+            <div class="angle"><span class="number">DEFENSIBILITY</span><h3>The folder is not the moat</h3><p>The moat must be demonstrated Signal quality, migration reliability, and accumulated evidence—not prompts or names.</p></div>
+            <div class="angle"><span class="number">GOVERNANCE</span><h3>Review is local acceptance</h3><p>Acceptance means “accepted in this vault and scope,” never “certified as universally true.”</p></div>
+          </div>
+        </section>
+
+        <section class="section" id="limits">
+          <p class="kicker">08 / Honest boundary</p>
+          <h2>A serious architecture is not yet a finished product.</h2>
+          <div class="status-note"><strong>Current public status</strong>Wiki Engine remains a public alpha. This report distinguishes demonstrated alpha behavior from the six-contract architecture still being repaired and verified.</div>
+          <p>The current system has meaningful local implementation work, tests, content-addressed source admission, Signal/Wiki publication, bounded video routing, linting, and transaction recovery. It does not yet possess the external evidence required for a stable significance claim.</p>
+          <ul>
+            <li>No meaningful public adoption or unassisted-user evidence.</li>
+            <li>No stable semantic-quality benchmark across a held-out corpus.</li>
+            <li>No mature GUI, mobile experience, or consumer-grade onboarding.</li>
+            <li>No completed long-duration field soak or 100-source release witness.</li>
+            <li>No final rights-safe promise for generalized YouTube acquisition.</li>
+            <li>No stable Windows, multi-writer, network-filesystem, or active cloud-sync contract.</li>
+            <li>No claim of defense against a hostile same-user process that coherently replaces all state.</li>
+            <li>No guarantee that a citation is semantically sufficient merely because it is structurally valid.</li>
+          </ul>
+          <p>The current Phase 1 candidate also reached a structural stop around referential lineage, explicit Wiki-to-Signal attribution, complete alpha video migration, and traversal-closed public schemas. Those findings are not hidden by this brand asset; they are precisely the kind of evidence the system is designed to preserve.</p>
+        </section>
+
+        <section class="section" id="significance">
+          <p class="kicker">09 / Significance assessment</p>
+          <h2>Influence, demonstration, and potential are different claims.</h2>
+          <p>Karpathy’s formulation has visible influence: it supplied memorable language and a portable pattern that many public projects now explicitly cite. That does not erase earlier PKM, Memex, Wiki, provenance, or human-review work.</p>
+          <div class="angles">
+            <div class="angle"><span class="number">INFLUENCE</span><h3>Karpathy’s formulation</h3><p>Observed indicator: numerous current repositories explicitly cite the idea file. No magnitude or causal share is scored.</p></div>
+            <div class="angle"><span class="number">DEMONSTRATION</span><h3>Wiki Engine Alpha.1</h3><p>Meaningful but narrow repository-authored implementation evidence; no independent field or semantic-quality validation.</p></div>
+            <div class="angle"><span class="number">THESIS</span><h3>Six-contract architecture</h3><p>A potentially valuable design direction currently stopped for structural repair. It is not externally validated.</p></div>
+            <div class="angle"><span class="number">POTENTIAL</span><h3>Author assessment only</h3><p>If the system proves Signal quality, lineage, recovery, rights safety, and usability, it could occupy a distinctive evidence-to-Signal category. This remains a hypothesis.</p></div>
+          </div>
+          <h3>What would make the potential real?</h3>
+          <ol>
+            <li>Close the referential lineage and migration architecture.</li>
+            <li>Demonstrate Signal quality on licensed, representative mixed-source batches.</li>
+            <li>Prove correction, backup, restore, upgrade, and uninstall paths.</li>
+            <li>Run external users through the workflow without founder intervention.</li>
+            <li>Publish actual failure rates, citation errors, unsupported slices, and correction receipts.</li>
+            <li>Make first-run use simple enough that rigor does not become abandonment.</li>
+          </ol>
+        </section>
+
+        <section class="section" id="second-brain">
+          <p class="kicker">10 / The next system boundary</p>
+          <h2>Wiki Engine should feed a second brain—not become the whole brain.</h2>
+          <p>A second brain usually owns a wider human context: projects, identity, decisions, commitments, journal, plans, relationships, and long-lived knowledge. Wiki Engine should remain the research intake and evidence layer at its edge.</p>
+          <div class="bridge">
+            <div>
+              <h3>Wiki Engine owns</h3>
+              <ul>
+                <li>captured source identity;</li>
+                <li>source-bound evidence;</li>
+                <li>one-source Signal;</li>
+                <li>provisional cross-source Wiki;</li>
+                <li>review and operation history.</li>
+              </ul>
+            </div>
+            <div class="handoff">
+              <h3>The second brain owns</h3>
+              <ul>
+                <li>what the person accepts as durable knowledge;</li>
+                <li>how it changes projects, decisions, and behavior;</li>
+                <li>personal context and authority;</li>
+                <li>long-term navigation and retrieval;</li>
+                <li>retirement, consolidation, and organizational meaning.</li>
+              </ul>
+              <code>Capture → Signal → Human review → Explicit promotion → Second-brain knowledge</code>
+            </div>
+          </div>
+          <p>The bridge should be manual and disposition-bound at first. Proximity, keywords, or model confidence must not silently promote a Signal into personal authority. A second brain can cite or ingest a reviewed Wiki artifact, but it should preserve the Source/Evidence chain and the provisional status of interpretation.</p>
+          <h3>Why this boundary matters</h3>
+          <p>If Wiki Engine owns everything, it becomes another sprawling life-management system. If the second brain directly absorbs every raw capture, it recreates capture overload. The useful architecture is a selective membrane:</p>
+          <div class="thesis"><p>Wiki Engine reduces research material into reviewable evidence and Signal. The second brain decides what that evidence means for the person.</p></div>
+          <p>This report establishes the boundary, not the implementation. The second-brain integration is the next design chapter and should receive its own authority, routing, privacy, backup, and promotion contract.</p>
+        </section>
+
+        <section class="section" id="position">
+          <p class="kicker">11 / Position and moat</p>
+          <h2>From saved sources to traceable signal.</h2>
+          <p>The product should not claim to be the best second brain, the most automatic Wiki, or a universal memory system. It should not promise “save anything,” automatic truth, or hours saved without measured evidence.</p>
+          <p>Its strongest position is narrower:</p>
+          <div class="thesis"><p><strong>Wiki Engine is a local-first research workflow that turns mixed sources into evidence-linked Signal reports, then permits provisional cross-source synthesis only when the lineage supports it.</strong></p></div>
+          <p>The folder structure, prompts, and six nouns are all copyable. A defensible moat would come from:</p>
+          <ul>
+            <li>better Signal reports than generic summaries;</li>
+            <li>reliable migrations and correction history;</li>
+            <li>rights-safe mixed-media acquisition;</li>
+            <li>cross-model portability;</li>
+            <li>external proof that review is understandable and useful;</li>
+            <li>a real corpus of preserved sources, failures, corrections, and successful restores.</li>
+          </ul>
+          <div class="closing">
+            <p><strong>Karpathy showed how knowledge can compound.</strong> Wiki Engine asks how that compounding can remain inspectable, reversible, and honest.</p>
+            <p><a href="https://github.com/youkistudios/wiki-engine">Explore Wiki Engine on GitHub →</a></p>
+          </div>
+        </section>
+
+        <section class="section sources" id="sources">
+          <p class="kicker">12 / Sources and method</p>
+          <h2>Research basis.</h2>
+          <p>This is a positioning and architecture analysis, not a controlled product benchmark. Repository popularity is not quality proof. Competitor capabilities below are public declarations or documentation unless labelled as a repository-authored Wiki Engine test. The retained revision ledger is also available in <a href="../PRIOR-ART.md">Prior Art</a> and <a href="../../provenance/BUILD-PROVENANCE.json">Build Provenance</a>.</p>
+          <div class="comparison-wrap" role="region" aria-label="Prior art and source ledger" tabindex="0">
+            <table>
+              <caption>Claim ledger. Revisions are point-in-time observations; public product pages have no repository commit.</caption>
+              <thead><tr><th scope="col">Source</th><th scope="col">Observed revision</th><th scope="col">Evidence class</th><th scope="col">Relevance to this report</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Vannevar Bush — Memex</th><td>1945 antecedent, acknowledged in Karpathy’s text</td><td><span class="state">Conceptual</span></td><td>Associative personal knowledge predates LLM Wikis; this report makes no invention claim over that lineage.</td></tr>
+                <tr><th scope="row"><a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f">Andrej Karpathy — LLM Wiki</a></th><td><code>ac46de1</code></td><td><span class="state">Primary</span>Attributed idea file</td><td>Raw/Wiki/schema formulation; Ingest, Query, Lint; compounding artifact; Memex relationship.</td></tr>
+                <tr><th scope="row"><a href="https://github.com/AgriciDaniel/claude-obsidian">AgriciDaniel / claude-obsidian</a></th><td><code>cb93ff6</code></td><td><span class="state">Declared</span>Repository</td><td>Conservative source preservation, locking, Obsidian Bases, and agent workflow patterns.</td></tr>
+                <tr><th scope="row"><a href="https://github.com/green-dalii/obsidian-llm-wiki">green-dalii / obsidian-llm-wiki</a></th><td><code>7e22848</code></td><td><span class="state">Declared</span>Repository</td><td>Duplicate/conflict handling, graph retrieval, local-first operation, and lint.</td></tr>
+                <tr><th scope="row"><a href="https://github.com/kytmanov/obsidian-llm-wiki-local">kytmanov / obsidian-llm-wiki-local</a></th><td><code>ad2e425</code></td><td><span class="state">Declared</span>Repository</td><td>Content hashes, rejection feedback, manual-edit protection, draft review, and tests.</td></tr>
+                <tr><th scope="row"><a href="https://github.com/johnfkoo951/cmds-llm-wiki">johnfkoo951 / cmds-llm-wiki</a></th><td><code>48b67ef</code></td><td><span class="state">Declared</span>Repository; no detected license relied on</td><td>Broad Web Clipper routing, dual-agent harness, and explicit purpose gate.</td></tr>
+                <tr><th scope="row"><a href="https://github.com/liyading1818/obsidian-llm-wiki">liyading1818 / obsidian-llm-wiki</a></th><td><code>7ae0218</code></td><td><span class="state">Declared</span>Repository; no detected license relied on</td><td>Transcript-to-source-to-Wiki workflow.</td></tr>
+                <tr><th scope="row"><a href="https://github.com/kepano/clipper-templates">kepano / clipper-templates</a></th><td><code>b8c7df1</code></td><td><span class="state">Observed</span>Official-format examples</td><td>Deterministic Web Clipper variables, triggers, and interoperable templates.</td></tr>
+                <tr><th scope="row"><a href="https://github.com/Astro-Han/karpathy-llm-wiki">Astro-Han / karpathy-llm-wiki</a></th><td><code>eafcc77</code></td><td><span class="state">Declared</span>README</td><td>Compact installable skill and explicit arguments against heavier controls.</td></tr>
+                <tr><th scope="row"><a href="https://github.com/sdyckjq-lab/llm-wiki-skill">sdyckjq-lab / llm-wiki-skill</a></th><td><code>efa2294</code></td><td><span class="state">Declared</span>README</td><td>Multi-platform skill, graph workbench, deduplication, confidence states, and broad extraction.</td></tr>
+                <tr><th scope="row"><a href="https://github.com/ndjordjevic/pin-llm-wiki">ndjordjevic / pin-llm-wiki</a></th><td><code>e76e401</code></td><td><span class="state">Declared</span>README</td><td>Local citable Wiki, raw captures, URL acquisition, soft deletion, and Git review.</td></tr>
+                <tr><th scope="row"><a href="https://www.getrecall.ai/">Recall</a></th><td>Public page, 27 July 2026</td><td><span class="state">Declared</span>Vendor positioning</td><td>Convenience benchmark: capture, summaries, links, graph, chat, quizzes, browser, web, and mobile.</td></tr>
+                <tr><th scope="row"><a href="https://obsidian.md/clipper">Obsidian Web Clipper</a></th><td>Official page, 27 July 2026</td><td><span class="state">Observed</span>Documentation</td><td>Durable offline capture and file-over-app benchmark.</td></tr>
+                <tr><th scope="row"><a href="https://github.com/youkistudios/wiki-engine">Wiki Engine Alpha.1</a></th><td><code>b124b10</code></td><td><span class="state">Repo test</span>Author-produced evidence</td><td>Current implementation baseline. Not an independent forensic, field-use, or semantic-quality witness.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Observed:</strong> 27 July 2026. <strong>Editorial standard:</strong> honor prior art, identify whether evidence is declared or tested, separate demonstrated behavior from target architecture, and place limitations adjacent to significance claims. No donor code, templates, branding, or assets are represented as copied; the repository authorship statement is not independent forensic proof.</p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="shell">
+      <span>Wiki Engine · Research report 01</span>
+      <span>Local-first · no trackers · printable HTML</span>
+      <span>MIT repository · © Youki Studios</span>
+    </div>
+  </footer>
+</body>
+</html>
