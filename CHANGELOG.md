@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Add the Wiki Engine research-signal-desk brand system, README banner, social preview, favicon, and public website.
+- Simplify the public explanation around Capture → Signal → Connect while preserving Alpha.1 evidence boundaries.
+- Add an explicit brand/claim guide and a GitHub Pages deployment workflow.
+
 ## 0.1.0-alpha.1 — 2026-07-27
 
 - Establish Source → Signal → Wiki authority planes.
