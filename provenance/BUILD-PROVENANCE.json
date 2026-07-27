@@ -11,7 +11,10 @@
     {"repository": "kytmanov/obsidian-llm-wiki-local", "commit": "ad2e425f20f348154dde19d7c895b9bba69b7ad5", "use": "behavioral reference"},
     {"repository": "songzhuozhu/obsidian-llm-wiki", "commit": "f9ddf3c11533d1aaaa7fb3577f37481ad79560d6", "use": "behavioral reference"},
     {"repository": "liyading1818/obsidian-llm-wiki", "commit": "7ae0218fdb695c8e9ff5abdd0f956470cb6fee69", "use": "behavioral reference; no license relied on"},
-    {"repository": "kepano/clipper-templates", "commit": "b8c7df190d6daada5d07a95b072853e64f020cb3", "use": "official-format interoperability reference"}
+    {"repository": "kepano/clipper-templates", "commit": "b8c7df190d6daada5d07a95b072853e64f020cb3", "use": "official-format interoperability reference"},
+    {"repository": "Astro-Han/karpathy-llm-wiki", "commit": "eafcc77001e496cc43499e4923b663aec722c813", "use": "2026-07-27 market-positioning reference; README-declared behavior only"},
+    {"repository": "sdyckjq-lab/llm-wiki-skill", "commit": "efa2294dd7c00479f7d8463fef88812d2fd5d1bc", "use": "2026-07-27 market-positioning reference; README-declared behavior only"},
+    {"repository": "ndjordjevic/pin-llm-wiki", "commit": "e76e4012d8c393665517de6609a0197ede99a51d", "use": "2026-07-27 market-positioning reference; README-declared behavior only"}
   ],
   "conceptual_sources": [
     {"source": "Andrej Karpathy, The LLM Wiki gist", "revision": "ac46de1ad27f92b28ac95459c782c07f6b8c964a", "use": "attributed conceptual pattern only"},
